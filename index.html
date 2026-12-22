@@ -723,9 +723,8 @@ const SHORT=['So','Mo','Di','Mi','Do','Fr','Sa'];
 function zurich(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
   const g=t=>p.find(x=>x.type===t).value; const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));
   return {d:wd,t:(+g('hour')%24)+(+g('minute'))/60,tag:Date.UTC(+g('year'),+g('month')-1,+g('day'))};}
-// Feiertage in Baden-Württemberg und 2. Januar, 24. und 31.12. wie gewohnt: die Zeiten des Betriebs sind nicht bekannt
+// Feiertage in Baden-Württemberg, 2. Januar, 24. und 31.12. wie gewohnt: die Zeiten des Betriebs sind nicht bekannt
 function besonders(ms){const x=new Date(ms),y=x.getUTCFullYear(),k=x.getUTCDate()+'.'+(x.getUTCMonth()+1);
-  if(k==='2.1') return '2. Januar';
   if(['1.1','6.1','1.5','3.10','1.11','25.12','26.12'].includes(k)) return 'Feiertag';
   const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,
     i=Math.floor(c/4),q=c%4,l=(32+2*e+2*i-h-q)%7,m=Math.floor((a+11*h+22*l)/451),r=h+l-7*m+114,o=Date.UTC(y,Math.floor(r/31)-1,r%31+1);
